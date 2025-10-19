@@ -1,0 +1,329 @@
+/* ===== RESET Y FUENTES ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/*@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Roboto:wght@300;400;500&display=swap');
+
+/* ===== BODY Y CONTAINER ===== */
+body {
+    font-family: 'Roboto', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #7e22ce 100%);
+    padding: 20px;
+}
+
+.container {
+    perspective: 1000px;
+}
+
+/* ===== CALCULADORA ===== */
+.calculadora {
+    background: linear-gradient(145deg, #1a1a2e 0%, #16213e 100%);
+    padding: 30px;
+    border-radius: 25px;
+    box-shadow: 
+        0 30px 60px rgba(0, 0, 0, 0.5),
+        0 0 40px rgba(126, 34, 206, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    width: 100%;
+    max-width: 400px;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    transform-style: preserve-3d;
+    animation: fadeIn 0.6s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== HEADER ===== */
+.header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.header h1 {
+    font-family: 'Orbitron', monospace;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 3px;
+    text-shadow: 
+        0 0 10px rgba(126, 34, 206, 0.8),
+        0 0 20px rgba(126, 34, 206, 0.5);
+}
+
+/* ===== DISPLAY ===== */
+.display-container {
+    background: #0a0e27;
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 25px;
+    border: 2px solid rgba(126, 34, 206, 0.3);
+    box-shadow: 
+        inset 0 4px 10px rgba(0, 0, 0, 0.5),
+        0 0 20px rgba(126, 34, 206, 0.2);
+    min-height: 120px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.display-operacion {
+    font-family: 'Orbitron', monospace;
+    font-size: 1.1rem;
+    color: #7e8ba3;
+    text-align: right;
+    min-height: 30px;
+    margin-bottom: 10px;
+    word-break: break-all;
+}
+
+.display-resultado {
+    font-family: 'Orbitron', monospace;
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: #fff;
+    text-align: right;
+    min-height: 50px;
+    word-break: break-all;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+    transition: all 0.3s ease;
+}
+
+.display-resultado.error {
+    color: #ff4757;
+    font-size: 1.8rem;
+    text-shadow: 0 0 10px rgba(255, 71, 87, 0.5);
+}
+
+/* ===== BOTONES ===== */
+.botones {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(5, 1fr);
+    gap: 12px;
+}
+
+.btn {
+    padding: 20px;
+    font-size: 1.8rem;
+    font-weight: 500;
+    font-family: 'Orbitron', monospace;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 
+        0 4px 10px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.btn:active::before {
+    width: 300px;
+    height: 300px;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 
+        0 6px 15px rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.btn:active {
+    transform: translateY(-1px);
+}
+
+/* ===== TIPOS DE BOTONES ===== */
+
+/* Botones numéricos */
+.btn-number {
+    background: linear-gradient(145deg, #2a2a4e 0%, #1f1f3a 100%);
+    color: #fff;
+    border: 1px solid rgba(126, 34, 206, 0.3);
+}
+
+.btn-number:hover {
+    background: linear-gradient(145deg, #3a3a6e 0%, #2a2a5a 100%);
+    border-color: rgba(126, 34, 206, 0.6);
+}
+
+/* Botón cero (más ancho) */
+.btn-zero {
+    grid-column: span 2;
+}
+
+/* Botones de función (C, ⌫) */
+.btn-function {
+    background: linear-gradient(145deg, #ff6b6b 0%, #ee5a6f 100%);
+    color: #fff;
+    border: 1px solid rgba(255, 107, 107, 0.5);
+}
+
+.btn-function:hover {
+    background: linear-gradient(145deg, #ff5252 0%, #e84a5f 100%);
+}
+
+/* Botones de operadores */
+.btn-operator {
+    background: linear-gradient(145deg, #7e22ce 0%, #6b1bb0 100%);
+    color: #fff;
+    border: 1px solid rgba(126, 34, 206, 0.5);
+    font-size: 2rem;
+}
+
+.btn-operator:hover {
+    background: linear-gradient(145deg, #9333ea 0%, #7e22ce 100%);
+}
+
+/* Botón igual - Diseño mejorado y más largo */
+.btn-equals {
+    background: linear-gradient(145deg, #10b981 0%, #059669 100%);
+    color: #fff;
+    grid-column: 4;
+    grid-row: 4 / 6;
+    font-size: 2.5rem;
+    font-weight: 700;
+    border: 2px solid rgba(16, 185, 129, 0.6);
+    box-shadow: 
+        0 6px 20px rgba(16, 185, 129, 0.4),
+        inset 0 2px 0 rgba(255, 255, 255, 0.2),
+        inset 0 -2px 0 rgba(0, 0, 0, 0.2);
+    letter-spacing: 2px;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-equals::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+        45deg,
+        transparent,
+        rgba(255, 255, 255, 0.1),
+        transparent
+    );
+    transform: rotate(45deg);
+    animation: shine 3s infinite;
+}
+
+@keyframes shine {
+    0% {
+        left: -50%;
+    }
+    50% {
+        left: 150%;
+    }
+    100% {
+        left: 150%;
+    }
+}
+
+.btn-equals:hover {
+    background: linear-gradient(145deg, #34d399 0%, #10b981 100%);
+    box-shadow: 
+        0 8px 25px rgba(16, 185, 129, 0.6),
+        inset 0 2px 0 rgba(255, 255, 255, 0.3),
+        inset 0 -2px 0 rgba(0, 0, 0, 0.2);
+    transform: translateY(-4px);
+}
+
+.btn-equals:active {
+    transform: translateY(-1px) scale(0.98);
+    box-shadow: 
+        0 4px 15px rgba(16, 185, 129, 0.5),
+        inset 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+/* ===== FOOTER ===== */
+.footer {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.footer p {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.5);
+    font-weight: 300;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 480px) {
+    .calculadora {
+        padding: 20px;
+        max-width: 100%;
+    }
+
+    .header h1 {
+        font-size: 1.2rem;
+        letter-spacing: 2px;
+    }
+
+    .display-resultado {
+        font-size: 2.2rem;
+    }
+
+    .btn {
+        padding: 18px;
+        font-size: 1.5rem;
+    }
+
+    .btn-operator {
+        font-size: 1.7rem;
+    }
+
+    .btn-equals {
+        font-size: 1.9rem;
+    }
+
+    .botones {
+        gap: 10px;
+    }
+}
+
+/* ===== ANIMACIONES ADICIONALES ===== */
+@keyframes pulse {
+    0%, 100% {
+        box-shadow: 0 0 20px rgba(126, 34, 206, 0.4);
+    }
+    50% {
+        box-shadow: 0 0 30px rgba(126, 34, 206, 0.6);
+    }
+}
+
+.calculadora:hover {
+    animation: pulse 2s infinite;
+}
